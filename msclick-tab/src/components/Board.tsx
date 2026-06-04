@@ -122,8 +122,9 @@ export function Board({ getToken, refreshSignal }: BoardProps) {
     [getToken]
   );
 
-  // Initial load
+  // Initial load (fetch-on-mount; setState happens after the await inside)
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadCommitments(false);
   }, [loadCommitments]);
 

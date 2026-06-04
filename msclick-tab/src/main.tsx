@@ -1,17 +1,32 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { MsalProvider } from "@azure/msal-react";
-import { msalInstance } from "./auth/msalConfig";
+import { FluentProvider, webLightTheme } from "@fluentui/react-components";
+import { msalInstance, isMsalConfigured } from "./auth/msalConfig";
 import App from "./App.tsx";
+import { SetupNeeded } from "./components/SetupNeeded";
 import "./index.css";
 
-// MSAL v3 requires initialize() before first render
-msalInstance.initialize().then(() => {
-  createRoot(document.getElementById("root")!).render(
+const root = createRoot(document.getElementById("root")!);
+
+if (!isMsalConfigured || !msalInstance) {
+  root.render(
     <StrictMode>
-      <MsalProvider instance={msalInstance}>
-        <App />
-      </MsalProvider>
+      <FluentProvider theme={webLightTheme}>
+        <SetupNeeded />
+      </FluentProvider>
     </StrictMode>
   );
-});
+} else {
+  const instance = msalInstance; // narrowed to non-null for the closure below
+  // MSAL v5 requires initialize() before first render.
+  instance.initialize().then(() => {
+    root.render(
+      <StrictMode>
+        <MsalProvider instance={instance}>
+          <App />
+        </MsalProvider>
+      </StrictMode>
+    );
+  });
+}

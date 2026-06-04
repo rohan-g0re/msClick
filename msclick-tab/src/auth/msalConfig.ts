@@ -13,7 +13,14 @@ export const msalConfig: Configuration = {
   },
 };
 
-export const msalInstance = new PublicClientApplication(msalConfig);
+// True only once VITE_AAD_CLIENT_ID is set in .env.local. We construct the MSAL
+// instance only when configured; otherwise main.tsx shows a setup message rather
+// than letting MSAL throw "clientId is required" and white-screen the app.
+export const isMsalConfigured: boolean = Boolean(import.meta.env.VITE_AAD_CLIENT_ID);
+
+export const msalInstance: PublicClientApplication | null = isMsalConfigured
+  ? new PublicClientApplication(msalConfig)
+  : null;
 
 // MSAL adds openid/profile/offline_access automatically — including them in a
 // token request throws. Keep only the Graph scopes.

@@ -88,8 +88,10 @@ export function CardDetail({
 
   useEffect(() => {
     if (open) {
+      /* eslint-disable react-hooks/set-state-in-effect */
       setDraft(commitment.draft ?? "");
       setError(null);
+      /* eslint-enable react-hooks/set-state-in-effect */
       loadDraft();
     }
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
