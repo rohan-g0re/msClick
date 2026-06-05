@@ -55,8 +55,19 @@ async def build_board(token: str) -> list[Commitment]:
         token, config.SENT_MAIL_LOOKBACK_DAYS, config.SENT_MAIL_MAX_MESSAGES
     )
 
+    # --- TEMP DIAGNOSTICS (remove once sign-in/mining is verified) ---
+    print(f"[build_board] me={my_address!r} "
+          f"lookback={config.SENT_MAIL_LOOKBACK_DAYS}d "
+          f"fetched={len(messages)} sent messages", flush=True)
+    for m in messages:
+        print(f"[build_board]   - {m.get('sentDateTime')} | "
+              f"subj={m.get('subject')!r} | "
+              f"preview={(m.get('bodyPreview') or '')[:80]!r}", flush=True)
+    # ----------------------------------------------------------------
+
     for msg in messages:
         data = extract.extract_commitment(msg)
+        print(f"[build_board]   extract({msg.get('subject')!r}) -> {data}", flush=True)
         if not data:
             continue
 

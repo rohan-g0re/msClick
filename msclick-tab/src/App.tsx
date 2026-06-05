@@ -161,7 +161,7 @@ function AuthenticatedApp() {
         <Button
           appearance="subtle"
           size="small"
-          onClick={() => void instance.logoutPopup()}
+          onClick={() => void instance.logoutRedirect()}
           style={{ color: tokens.colorNeutralForegroundOnBrand }}
         >
           Sign out
@@ -177,9 +177,25 @@ function AuthenticatedApp() {
 function SignInScreen() {
   const styles = useStyles();
   const { instance } = useMsal();
+  const [signInError, setSignInError] = useState<string | null>(null);
 
   const handleSignIn = async () => {
-    await instance.loginPopup(loginRequest);
+    setSignInError(null);
+    try {
+      // Redirect flow (not popup): the popup flow reloads the whole SPA inside
+      // the popup at our redirect URI, which jams the handshake
+      // (block_nested_popups / interaction_in_progress). loginRedirect navigates
+      // the top-level page to Entra and back; MsalProvider's handleRedirectPromise
+      // completes sign-in on return. Reuses the same SPA redirect URI.
+      await instance.loginRedirect(loginRequest);
+    } catch (err) {
+      // Surfaces only pre-navigation config errors; the redirect itself leaves
+      // the page. Better than the old silent unhandled rejection.
+      console.error("loginRedirect failed:", err);
+      const name = err instanceof Error ? err.name : "Error";
+      const message = err instanceof Error ? err.message : String(err);
+      setSignInError(`${name}: ${message}`);
+    }
   };
 
   return (
@@ -197,6 +213,19 @@ function SignInScreen() {
           >
             Sign in with Microsoft
           </Button>
+          {signInError && (
+            <Text
+              style={{
+                color: tokens.colorPaletteRedForeground1,
+                fontSize: tokens.fontSizeBase200,
+                maxWidth: "320px",
+                textAlign: "center",
+                wordBreak: "break-word",
+              }}
+            >
+              {signInError}
+            </Text>
+          )}
         </div>
       </div>
     </div>

@@ -85,6 +85,32 @@ async def has_later_reply(token: str, conversation_id: str, after_iso: str, my_a
     return False
 
 
+async def get_thread(token: str, conversation_id: str, max_messages: int = 20) -> list[dict[str, Any]]:
+    """All messages in a conversation (inbox + sent), oldest->newest, for draft grounding.
+
+    Filters by conversationId only (no $orderby, to avoid InefficientFilter on personal
+    mailboxes), then sorts in Python. On any Graph error, returns [] so draft generation
+    still falls back to the single-message snippet rather than failing.
+    """
+    if not conversation_id:
+        return []
+    url = f"{config.GRAPH_BASE_URL}/me/messages"
+    params = {
+        "$select": "subject,from,toRecipients,sentDateTime,bodyPreview,body",
+        "$filter": f"conversationId eq '{conversation_id}'",
+        "$top": str(max_messages),
+    }
+    try:
+        async with httpx.AsyncClient(timeout=_TIMEOUT) as client:
+            r = await client.get(url, headers=_headers(token), params=params)
+            r.raise_for_status()
+            messages = r.json().get("value", [])
+    except httpx.HTTPError:
+        return []
+    messages.sort(key=lambda m: m.get("sentDateTime") or "")
+    return messages
+
+
 async def send_reply(token: str, message_id: str, comment: str) -> None:
     """Reply to the original message on its thread (saves to Sent Items). Graph returns 202."""
     url = f"{config.GRAPH_BASE_URL}/me/messages/{message_id}/reply"

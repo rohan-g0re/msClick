@@ -84,7 +84,15 @@ async def generate_draft(
     if commitment is None:
         raise HTTPException(status_code=404, detail="Commitment not found")
     if not commitment.draft:
-        commitment.draft = draft.generate_draft(commitment)
+        # Ground the draft in the full thread + the user's identity so it reads as a
+        # real reply (and signs with the user's name, not a [Your Name] placeholder).
+        me = await graph_client.get_me(token)
+        my_address = me.get("mail") or me.get("userPrincipalName") or ""
+        sender_name = me.get("displayName") or ""
+        thread = await graph_client.get_thread(token, commitment.conversation_id)
+        commitment.draft = draft.generate_draft(
+            commitment, thread=thread, my_address=my_address, sender_name=sender_name
+        )
     return {"draft": commitment.draft}
 
 

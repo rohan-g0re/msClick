@@ -18,8 +18,13 @@ export function useGraphToken(): { getToken: () => Promise<string> } {
       return result.accessToken;
     } catch (err) {
       if (err instanceof InteractionRequiredAuthError) {
-        const result = await instance.acquireTokenPopup({ scopes: graphScopes });
-        return result.accessToken;
+        // Match the redirect login flow — popup acquisition hits the same
+        // nested-popup jam. Rarely triggers: the silent call normally succeeds
+        // right after login since we hold offline_access.
+        await instance.acquireTokenRedirect({ scopes: graphScopes });
+        // acquireTokenRedirect navigates away; this line is unreachable, but
+        // satisfies the Promise<string> return contract.
+        throw err;
       }
       throw err;
     }

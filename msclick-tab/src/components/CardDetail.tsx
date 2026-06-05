@@ -42,8 +42,14 @@ const useStyles = makeStyles({
     marginBottom: tokens.spacingVerticalM,
   },
   draftArea: {
+    // The wrapper must stretch full-width; height belongs on the inner
+    // <textarea> slot, not here (Fluent's Textarea root is just a container —
+    // sizing it left the actual textarea tiny and most of the box unclickable).
     width: "100%",
-    minHeight: "120px",
+  },
+  draftTextarea: {
+    minHeight: "180px",
+    maxHeight: "340px",
   },
   label: {
     fontWeight: tokens.fontWeightSemibold,
@@ -147,6 +153,7 @@ export function CardDetail({
               ) : (
                 <Textarea
                   className={styles.draftArea}
+                  textarea={{ className: styles.draftTextarea }}
                   value={draft}
                   onChange={(_, d) => setDraft(d.value)}
                   placeholder="Draft will appear here..."

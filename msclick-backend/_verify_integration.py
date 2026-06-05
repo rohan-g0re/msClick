@@ -94,6 +94,10 @@ async def fake_has_later_reply(token, cid, after, addr):
     return False
 
 
+async def fake_get_thread(token, conversation_id, max_messages=20):
+    return [m for m in MSGS if m.get("conversationId") == conversation_id]
+
+
 async def fake_send_reply(token, message_id, comment):
     sent_replies.append((message_id, comment))
 
@@ -105,6 +109,7 @@ async def fake_send_nudge(token, to_address, subject, body_html):
 graph_client.get_me = fake_get_me                # type: ignore[assignment]
 graph_client.list_sent = fake_list_sent          # type: ignore[assignment]
 graph_client.has_later_reply = fake_has_later_reply  # type: ignore[assignment]
+graph_client.get_thread = fake_get_thread        # type: ignore[assignment]
 graph_client.send_reply = fake_send_reply        # type: ignore[assignment]
 graph_client.send_nudge = fake_send_nudge        # type: ignore[assignment]
 
