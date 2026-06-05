@@ -1,0 +1,162 @@
+{
+  "D:\\STUFF\\Projects\\msClick\\msclick-backend\\app.py": {
+    "mtime": 1780613058.6071646,
+    "hash": "6b65554416111925094e7f4fab26beb7"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-backend\\config.py": {
+    "mtime": 1780612263.3193524,
+    "hash": "6883a4236f53e1199fe7fb43da2640b5"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-backend\\models.py": {
+    "mtime": 1780612273.9634893,
+    "hash": "6426e45e564dcabd5688959ca5091627"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-backend\\run_engine.py": {
+    "mtime": 1780613090.768522,
+    "hash": "57281f6e642b7a7a20fc05edae432362"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-backend\\store.py": {
+    "mtime": 1780612279.0730605,
+    "hash": "f89c920c88901f8bde6dfd464f115d98"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-backend\\_verify_integration.py": {
+    "mtime": 1780613882.6990645,
+    "hash": "394c59f0cbdcb6962f9d25382d9fb066"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-backend\\_verify_runtime.py": {
+    "mtime": 1780613223.2754076,
+    "hash": "9a7a7eb0835224e0e93bd63a1dec6d37"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-backend\\engine\\draft.py": {
+    "mtime": 1780613040.465298,
+    "hash": "63532c9b2b0552056511ea61b4ff52df"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-backend\\engine\\extract.py": {
+    "mtime": 1780613015.3108459,
+    "hash": "86fa1f99967a9fd8989b064dfc5bca65"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-backend\\engine\\graph_client.py": {
+    "mtime": 1780612997.638762,
+    "hash": "8c02e251a0982411f0e4de7acf185115"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-backend\\engine\\tier.py": {
+    "mtime": 1780613140.5228581,
+    "hash": "cc785b2cfb221d8d8ad620a8ef743982"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-backend\\engine\\__init__.py": {
+    "mtime": 1780612979.0400395,
+    "hash": "20940d85f3be55625d9401c09c98e778"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-tab\\eslint.config.js": {
+    "mtime": 1780605224.1784134,
+    "hash": "0355276bc79439afe3c53e3a2470ca1e"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-tab\\vite.config.ts": {
+    "mtime": 1780605224.3412883,
+    "hash": "88439104b3c207f17d33ef3160e3b080"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-tab\\src\\App.tsx": {
+    "mtime": 1780613273.7019172,
+    "hash": "71b5706b72a4b51a604c8ec4815e0467"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-tab\\src\\main.tsx": {
+    "mtime": 1780613580.4296944,
+    "hash": "a38d6863deaea96b496295a62bd5fb9a"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-tab\\src\\api\\client.ts": {
+    "mtime": 1780613085.247318,
+    "hash": "e5978502ba73b8a69fc4825b5eac4bfd"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-tab\\src\\auth\\msalConfig.ts": {
+    "mtime": 1780613453.6247973,
+    "hash": "506fffa1bd5c51bf69ed12c0cd7b1c73"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-tab\\src\\auth\\useGraphToken.ts": {
+    "mtime": 1780613074.333116,
+    "hash": "de07520ee8be785a334f10741fd5d282"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-tab\\src\\components\\Board.tsx": {
+    "mtime": 1780613612.7992926,
+    "hash": "ccd796438d5745ab1b1d91d88d9751ce"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-tab\\src\\components\\CardDetail.tsx": {
+    "mtime": 1780613585.591745,
+    "hash": "f5b49a13d797463570f68d91618acd5f"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-tab\\src\\components\\CommitmentCard.tsx": {
+    "mtime": 1780613114.8119273,
+    "hash": "46560d71c3249288c48894e086d3fe68"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-tab\\src\\components\\FilterBar.tsx": {
+    "mtime": 1780613123.1475399,
+    "hash": "97e33fcb1b40a2461308ff31420f238a"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-tab\\src\\components\\SetupNeeded.tsx": {
+    "mtime": 1780613574.4115963,
+    "hash": "3c34e7682fa81fe67a2a65de798a330f"
+  },
+  "D:\\STUFF\\Projects\\msClick\\AGENTS.md": {
+    "mtime": 1780622092.0390148,
+    "hash": "7ca49c8f8f443f53bac800da20cd667b"
+  },
+  "D:\\STUFF\\Projects\\msClick\\CLAUDE.md": {
+    "mtime": 1780611404.0293908,
+    "hash": "c8af79ce50772dd48b0949f7a15f3807"
+  },
+  "D:\\STUFF\\Projects\\msClick\\frontend_reff.html": {
+    "mtime": 1780615032.510785,
+    "hash": "0f5cf3c3106483dc3ad12ddb8ea3a2fe"
+  },
+  "D:\\STUFF\\Projects\\msClick\\HUMAN_SETUP.md": {
+    "mtime": 1780613104.8468065,
+    "hash": "fd8d20b4d31f62bef237eb8fba7ca104"
+  },
+  "D:\\STUFF\\Projects\\msClick\\docs\\product_idea.md": {
+    "mtime": 1780610624.6074002,
+    "hash": "6847a1a22515578709af7c412bd73075"
+  },
+  "D:\\STUFF\\Projects\\msClick\\docs\\setup.md": {
+    "mtime": 1780610769.7185903,
+    "hash": "b7dfd98d97b0f8aede977a3fd4aabc9b"
+  },
+  "D:\\STUFF\\Projects\\msClick\\docs\\technical_plan.md": {
+    "mtime": 1780610704.096448,
+    "hash": "5c47a5c35f9a0360e8e0126a716a925e"
+  },
+  "D:\\STUFF\\Projects\\msClick\\docs\\solutions\\runtime-errors\\msal-v5-spa-init-undefined-clientid-2026-06-04.md": {
+    "mtime": 1780621975.897695,
+    "hash": "d2daf329b5630706d01e63b81d53811c"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-backend\\requirements.txt": {
+    "mtime": 1780612255.892128,
+    "hash": "a3eeb2cb50b12546aaa711ec381517e0"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-tab\\index.html": {
+    "mtime": 1780612974.0928273,
+    "hash": "67c782f1b1c8415c8f9ae59a564ad394"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-tab\\README.md": {
+    "mtime": 1780605224.2413986,
+    "hash": "f6e3faf55d738cf2affe1b44195f27cf"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-tab\\public\\favicon.svg": {
+    "mtime": 1780605224.2798543,
+    "hash": "7e840862161341271697daa99a40d76b"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-tab\\public\\icons.svg": {
+    "mtime": 1780605224.294947,
+    "hash": "3b4fcfcf393eca4d264dca4a4663bc37"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-tab\\src\\assets\\hero.png": {
+    "mtime": 1780605224.2590444,
+    "hash": "aead493361b27e7510691c5d7072dfc1"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-tab\\src\\assets\\react.svg": {
+    "mtime": 1780605224.3087547,
+    "hash": "f0402b67b6ce880f65666bb49e841696"
+  },
+  "D:\\STUFF\\Projects\\msClick\\msclick-tab\\src\\assets\\vite.svg": {
+    "mtime": 1780605224.3242517,
+    "hash": "9960a24288958394ac50e57ff638b036"
+  }
+}

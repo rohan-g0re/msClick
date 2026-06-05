@@ -5,6 +5,13 @@
 !.env.local.example
 *.pem
 *.key
+*.p12
+*.pfx
+*credentials*
+*secret*.json
+*secret*.env
+*secret*.yaml
+*secret*.yml
 
 # Python
 .venv/
@@ -27,8 +34,18 @@ env/.env.*.user
 appPackage/build/
 .deployment/
 
-# Editor / OS
+# Editor / IDE — do not push personal configs
+.cursor/
+.vscode/
+.idea/
+*.swp
+
+# OS
 .DS_Store
 Thumbs.db
-.idea/
+
+# Logs / temp
 *.log
+.graphify_*
+
+# graphify-out/ is intentionally NOT ignored — collaborators need the knowledge base

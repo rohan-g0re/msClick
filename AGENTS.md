@@ -50,6 +50,7 @@ One surface, one backend:
 ```
 msClick/
   docs/                        # product_idea.md, technical_plan.md, setup.md
+  docs/solutions/              # documented solutions to past problems (bugs, best practices), by category with YAML frontmatter (module, tags, problem_type)
   msclick-backend/
     app.py                     # FastAPI app — mounts /api/* REST endpoints
     engine/
