@@ -84,6 +84,17 @@ export async function sendCommitment(
   });
 }
 
+export async function createCalendarEvent(
+  token: string,
+  id: string
+): Promise<{ created: boolean; web_link: string | null }> {
+  return request<{ created: boolean; web_link: string | null }>(
+    `/api/commitments/${id}/calendar`,
+    token,
+    { method: "POST" }
+  );
+}
+
 export async function runNudge(
   token: string
 ): Promise<{ sent: boolean; count: number }> {

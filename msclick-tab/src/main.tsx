@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { MsalProvider } from "@azure/msal-react";
-import { FluentProvider, webLightTheme } from "@fluentui/react-components";
+import { FluentProvider, webDarkTheme } from "@fluentui/react-components";
 import { msalInstance, isMsalConfigured } from "./auth/msalConfig";
 import App from "./App.tsx";
 import { SetupNeeded } from "./components/SetupNeeded";
@@ -12,7 +12,7 @@ const root = createRoot(document.getElementById("root")!);
 if (!isMsalConfigured || !msalInstance) {
   root.render(
     <StrictMode>
-      <FluentProvider theme={webLightTheme}>
+      <FluentProvider theme={webDarkTheme}>
         <SetupNeeded />
       </FluentProvider>
     </StrictMode>
@@ -24,7 +24,17 @@ if (!isMsalConfigured || !msalInstance) {
     root.render(
       <StrictMode>
         <MsalProvider instance={instance}>
-          <App />
+          <FluentProvider
+            theme={webDarkTheme}
+            style={{
+              height: "100%",
+              width: "100%",
+              display: "flex",
+              flexDirection: "column",
+            }}
+          >
+            <App />
+          </FluentProvider>
         </MsalProvider>
       </StrictMode>
     );

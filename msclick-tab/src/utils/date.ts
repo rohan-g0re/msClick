@@ -33,3 +33,26 @@ export function dueState(iso: string): DueState {
 export function formatDueDate(iso: string): string {
   return parseLocalDate(iso).toLocaleDateString();
 }
+
+/** Compact relative time from an epoch-seconds timestamp, e.g. "2m ago". */
+export function relativeTime(epochSeconds: number | null): string {
+  if (!epochSeconds) return "never";
+  const sec = Math.max(0, Math.floor(Date.now() / 1000 - epochSeconds));
+  if (sec < 60) return `${sec}s ago`;
+  const min = Math.floor(sec / 60);
+  if (min < 60) return `${min}m ago`;
+  const hr = Math.floor(min / 60);
+  if (hr < 24) return `${hr}h ago`;
+  return `${Math.floor(hr / 24)}d ago`;
+}
+
+/** Initials (1–2 chars) for an avatar, derived from a name or email address. */
+export function initials(recipient: string): string {
+  if (!recipient) return "?";
+  const namePart = recipient.includes("@")
+    ? recipient.split("@")[0]
+    : recipient;
+  const parts = namePart.split(/[.\s_-]+/).filter(Boolean);
+  const combo = (parts[0]?.[0] ?? "") + (parts[1]?.[0] ?? "");
+  return (combo || namePart.slice(0, 2)).toUpperCase();
+}

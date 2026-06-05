@@ -7,7 +7,9 @@ OpenAI with the server-side key. No Entra secret, no token exchange.
 from __future__ import annotations
 
 import html
+from datetime import date, datetime, time, timedelta
 
+import httpx
 from fastapi import Body, Depends, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -114,6 +116,37 @@ async def send_commitment(
     commitment.status = "done"
     commitment.draft = body
     return {"status": "done"}
+
+
+@app.post("/api/commitments/{commitment_id}/calendar")
+async def add_to_calendar(
+    commitment_id: str,
+    token: str = Depends(get_token),
+) -> dict[str, object]:
+    """Create a calendar follow-up event for the commitment (needs Calendars.ReadWrite)."""
+    commitment = store.get(commitment_id)
+    if commitment is None:
+        raise HTTPException(status_code=404, detail="Commitment not found")
+
+    # Start at 09:00 on the due date; default to tomorrow 09:00 when there's no deadline.
+    event_date = commitment.due_date or (date.today() + timedelta(days=1))
+    start = datetime.combine(event_date, time(hour=9, minute=0))
+    end = start + timedelta(minutes=30)
+
+    try:
+        event = await graph_client.create_event(
+            token,
+            subject=f"Follow up: {commitment.what}",
+            body=commitment.source_snippet,
+            start_dt=start,
+            end_dt=end,
+        )
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc))
+    except (RuntimeError, httpx.HTTPError) as exc:
+        raise HTTPException(status_code=502, detail=f"Calendar event creation failed: {exc}")
+
+    return {"created": True, "web_link": event.get("webLink")}
 
 
 @app.post("/api/run-nudge")

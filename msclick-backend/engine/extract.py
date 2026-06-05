@@ -27,8 +27,8 @@ If there is no commitment:
 Rules:
 - A commitment is the SENDER promising to do something ("I'll send...", "I will follow up...", "let me get you...", "I'll loop in..."). Pleasantries, questions, FYIs, and the RECIPIENT's obligations are NOT commitments.
 - "what" is concise (e.g. "send the Q3 deck"); do not prefix with "I will".
-- due_date_iso: infer an absolute calendar date from relative phrases ("Friday", "next week", "by Tuesday") using the email's sent date as the reference point. Use null if there is no deadline.
-- stakes is "high" if the recipient or matter seems important (client, executive, legal, customer, deadline-critical), otherwise "normal".
+- due_date_iso: set this ONLY when the email states an EXPLICIT deadline — a concrete calendar date ("June 10", "on the 15th"), a named day ("by Friday", "Monday"), or a clear deadline phrase ("tomorrow", "end of the week", "end of day", "by next Tuesday", "within 3 days"). Resolve such relative phrases to an absolute YYYY-MM-DD using the email's sent date as the reference point. If the email gives NO explicit temporal deadline — or only vague language like "soon", "shortly", "later", "when I can", "in the near future", or nothing at all — return null. Do NOT invent or guess a deadline.
+- stakes is "high" when the recipient or matter is client / customer / executive / leadership / legal / partner / vendor-facing, OR involves money, a contract, a hard deadline, a deliverable others depend on, or the language conveys real urgency or importance ("ASAP", "critical", "the board", "by close of business"). stakes is "normal" for routine internal or peer notes with no such weight. Stakes should genuinely VARY across emails — do not default everything to one value.
 Return only the JSON object. No prose, no markdown, no code fences."""
 
 

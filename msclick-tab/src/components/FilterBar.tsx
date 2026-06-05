@@ -1,9 +1,4 @@
-import {
-  Input,
-  ToggleButton,
-  makeStyles,
-  tokens,
-} from "@fluentui/react-components";
+import { makeStyles } from "@fluentui/react-components";
 import { SearchRegular } from "@fluentui/react-icons";
 
 export type TierFilter = "All" | "P0" | "P1" | "P2" | "P3";
@@ -20,19 +15,51 @@ const TIERS: TierFilter[] = ["All", "P0", "P1", "P2", "P3"];
 const useStyles = makeStyles({
   bar: {
     display: "flex",
-    gap: tokens.spacingHorizontalM,
+    gap: "20px",
     alignItems: "center",
-    flexWrap: "wrap",
-    padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalL}`,
-    borderBottom: `1px solid ${tokens.colorNeutralStroke2}`,
-    backgroundColor: tokens.colorNeutralBackground1,
+    padding: "10px 28px",
+    borderBottom: "1px solid var(--grid-line)",
+    flexShrink: 0,
   },
-  tierGroup: {
+  tierGroup: { display: "flex", gap: "4px" },
+  tier: {
+    fontSize: "11px",
+    letterSpacing: "1px",
+    textTransform: "uppercase",
+    color: "var(--text-muted)",
+    background: "none",
+    border: "1px solid transparent",
+    borderRadius: "4px",
+    padding: "5px 12px",
+    cursor: "pointer",
+    fontFamily: "var(--sans)",
+    ":hover": { color: "var(--text-primary)" },
+  },
+  tierActive: {
+    color: "var(--accent)",
+    border: "1px solid var(--accent)",
+    background: "var(--accent-dim)",
+  },
+  searchWrap: {
     display: "flex",
-    gap: tokens.spacingHorizontalXS,
+    alignItems: "center",
+    gap: "8px",
+    flex: 1,
+    maxWidth: "320px",
+    padding: "6px 12px",
+    border: "1px solid var(--grid-line)",
+    borderRadius: "6px",
+    color: "var(--text-muted)",
   },
   search: {
-    minWidth: "200px",
+    flex: 1,
+    background: "none",
+    border: "none",
+    outline: "none",
+    color: "var(--text-primary)",
+    fontSize: "13px",
+    fontFamily: "var(--sans)",
+    "::placeholder": { color: "var(--text-dim)" },
   },
 });
 
@@ -48,25 +75,24 @@ export function FilterBar({
     <div className={styles.bar}>
       <div className={styles.tierGroup}>
         {TIERS.map((t) => (
-          <ToggleButton
+          <button
             key={t}
-            size="small"
-            checked={tierFilter === t}
+            className={`${styles.tier} ${tierFilter === t ? styles.tierActive : ""}`}
             onClick={() => onTierFilterChange(t)}
-            appearance={tierFilter === t ? "primary" : "subtle"}
           >
             {t}
-          </ToggleButton>
+          </button>
         ))}
       </div>
-      <Input
-        className={styles.search}
-        size="small"
-        placeholder="Search recipient or commitment..."
-        contentBefore={<SearchRegular />}
-        value={searchText}
-        onChange={(_, d) => onSearchTextChange(d.value)}
-      />
+      <div className={styles.searchWrap}>
+        <SearchRegular fontSize={16} />
+        <input
+          className={styles.search}
+          placeholder="Search recipient or commitment..."
+          value={searchText}
+          onChange={(e) => onSearchTextChange(e.target.value)}
+        />
+      </div>
     </div>
   );
 }

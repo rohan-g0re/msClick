@@ -5,82 +5,31 @@ import {
 } from "@azure/msal-react";
 import {
   Button,
-  FluentProvider,
-  Spinner,
   Text,
   Toaster,
   Toast,
   ToastTitle,
   makeStyles,
-  tokens,
   useId,
   useToastController,
-  webLightTheme,
 } from "@fluentui/react-components";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { loginRequest } from "./auth/msalConfig";
 import { useGraphToken } from "./auth/useGraphToken";
-import { Board } from "./components/Board";
+import { Board, type BoardStats } from "./components/Board";
+import { TopMetricsStrip } from "./components/TopMetricsStrip";
+import { StatusBar } from "./components/StatusBar";
 import { runNudge } from "./api/client";
 
 const useStyles = makeStyles({
   app: {
     display: "flex",
     flexDirection: "column",
-    height: "100vh",
-    backgroundColor: tokens.colorNeutralBackground3,
-  },
-  topBar: {
-    display: "flex",
-    alignItems: "center",
-    gap: tokens.spacingHorizontalM,
-    padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalL}`,
-    backgroundColor: tokens.colorBrandBackground,
-    color: tokens.colorNeutralForegroundOnBrand,
-    flexShrink: 0,
-  },
-  appTitle: {
-    fontWeight: tokens.fontWeightBold,
-    fontSize: tokens.fontSizeBase500,
-    color: tokens.colorNeutralForegroundOnBrand,
-    flex: 1,
-  },
-  userName: {
-    fontSize: tokens.fontSizeBase200,
-    color: tokens.colorNeutralForegroundOnBrand,
-    opacity: 0.9,
-  },
-  signInScreen: {
-    display: "flex",
-    flex: 1,
-    flexDirection: "column",
-    justifyContent: "center",
-    alignItems: "center",
-    gap: tokens.spacingVerticalL,
-    backgroundColor: tokens.colorNeutralBackground3,
-  },
-  signInCard: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    gap: tokens.spacingVerticalM,
-    padding: tokens.spacingHorizontalXXL,
-    backgroundColor: tokens.colorNeutralBackground1,
-    borderRadius: tokens.borderRadiusXLarge,
-    boxShadow: tokens.shadow16,
-    minWidth: "320px",
-  },
-  signInTitle: {
-    fontWeight: tokens.fontWeightBold,
-    fontSize: tokens.fontSizeBase600,
-    color: tokens.colorNeutralForeground1,
-  },
-  signInSubtitle: {
-    fontSize: tokens.fontSizeBase300,
-    color: tokens.colorNeutralForeground3,
-    textAlign: "center",
-    maxWidth: "280px",
+    height: "100%",
+    width: "100%",
+    backgroundColor: "var(--bg)",
+    overflow: "hidden",
   },
   boardWrapper: {
     display: "flex",
@@ -88,7 +37,46 @@ const useStyles = makeStyles({
     flexDirection: "column",
     overflow: "hidden",
   },
+  signInScreen: {
+    display: "flex",
+    flex: 1,
+    flexDirection: "column",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: "20px",
+    backgroundColor: "var(--bg)",
+  },
+  signInCard: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "16px",
+    padding: "48px",
+    backgroundColor: "var(--panel)",
+    border: "1px solid var(--grid-line)",
+    borderRadius: "12px",
+    minWidth: "340px",
+  },
+  signInTitle: {
+    fontWeight: 700,
+    fontSize: "32px",
+    letterSpacing: "-1px",
+    color: "var(--text-primary)",
+  },
+  signInSubtitle: {
+    fontSize: "14px",
+    color: "var(--text-muted)",
+    textAlign: "center",
+    maxWidth: "280px",
+  },
 });
+
+const INITIAL_STATS: BoardStats = {
+  open: 0,
+  dueNow: 0,
+  done: 0,
+  lastRefresh: null,
+};
 
 function AuthenticatedApp() {
   const styles = useStyles();
@@ -96,15 +84,15 @@ function AuthenticatedApp() {
   const { getToken } = useGraphToken();
   const [refreshSignal, setRefreshSignal] = useState(0);
   const [nudging, setNudging] = useState(false);
+  const [stats, setStats] = useState<BoardStats>(INITIAL_STATS);
   const toasterId = useId("toaster");
   const { dispatchToast } = useToastController(toasterId);
 
   const account = accounts[0];
   const displayName = account?.name ?? account?.username ?? "Signed in";
 
-  const handleRefresh = () => {
-    setRefreshSignal((s) => s + 1);
-  };
+  const handleStats = useCallback((s: BoardStats) => setStats(s), []);
+  const handleRefresh = () => setRefreshSignal((s) => s + 1);
 
   const handleNudge = async () => {
     setNudging(true);
@@ -138,38 +126,24 @@ function AuthenticatedApp() {
   return (
     <div className={styles.app}>
       <Toaster toasterId={toasterId} />
-      <div className={styles.topBar}>
-        <Text className={styles.appTitle}>msClick</Text>
-        <Text className={styles.userName}>{displayName}</Text>
-        <Button
-          appearance="subtle"
-          size="small"
-          onClick={handleRefresh}
-          style={{ color: tokens.colorNeutralForegroundOnBrand }}
-        >
-          Refresh
-        </Button>
-        <Button
-          appearance="subtle"
-          size="small"
-          onClick={() => void handleNudge()}
-          disabled={nudging}
-          style={{ color: tokens.colorNeutralForegroundOnBrand }}
-        >
-          {nudging ? <Spinner size="tiny" /> : "Send nudge"}
-        </Button>
-        <Button
-          appearance="subtle"
-          size="small"
-          onClick={() => void instance.logoutRedirect()}
-          style={{ color: tokens.colorNeutralForegroundOnBrand }}
-        >
-          Sign out
-        </Button>
-      </div>
+      <TopMetricsStrip
+        open={stats.open}
+        dueNow={stats.dueNow}
+        done={stats.done}
+        displayName={displayName}
+        nudging={nudging}
+        onRefresh={handleRefresh}
+        onNudge={() => void handleNudge()}
+        onSignOut={() => void instance.logoutRedirect()}
+      />
       <div className={styles.boardWrapper}>
-        <Board getToken={getToken} refreshSignal={refreshSignal} />
+        <Board
+          getToken={getToken}
+          refreshSignal={refreshSignal}
+          onStats={handleStats}
+        />
       </div>
+      <StatusBar lastRefresh={stats.lastRefresh} />
     </div>
   );
 }
@@ -182,15 +156,8 @@ function SignInScreen() {
   const handleSignIn = async () => {
     setSignInError(null);
     try {
-      // Redirect flow (not popup): the popup flow reloads the whole SPA inside
-      // the popup at our redirect URI, which jams the handshake
-      // (block_nested_popups / interaction_in_progress). loginRedirect navigates
-      // the top-level page to Entra and back; MsalProvider's handleRedirectPromise
-      // completes sign-in on return. Reuses the same SPA redirect URI.
       await instance.loginRedirect(loginRequest);
     } catch (err) {
-      // Surfaces only pre-navigation config errors; the redirect itself leaves
-      // the page. Better than the old silent unhandled rejection.
       console.error("loginRedirect failed:", err);
       const name = err instanceof Error ? err.name : "Error";
       const message = err instanceof Error ? err.message : String(err);
@@ -216,8 +183,8 @@ function SignInScreen() {
           {signInError && (
             <Text
               style={{
-                color: tokens.colorPaletteRedForeground1,
-                fontSize: tokens.fontSizeBase200,
+                color: "var(--accent)",
+                fontSize: "12px",
                 maxWidth: "320px",
                 textAlign: "center",
                 wordBreak: "break-word",
@@ -233,15 +200,17 @@ function SignInScreen() {
 }
 
 function App() {
+  // The FluentProvider lives in main.tsx (wrapping App), so we don't nest a
+  // second one here.
   return (
-    <FluentProvider theme={webLightTheme}>
+    <>
       <AuthenticatedTemplate>
         <AuthenticatedApp />
       </AuthenticatedTemplate>
       <UnauthenticatedTemplate>
         <SignInScreen />
       </UnauthenticatedTemplate>
-    </FluentProvider>
+    </>
   );
 }
 

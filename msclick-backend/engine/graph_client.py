@@ -5,6 +5,7 @@ as the signed-in user. Endpoints grounded in Microsoft Learn:
 - read sent mail:  GET /me/mailFolders/sentitems/messages
 - threaded reply:  POST /me/messages/{id}/reply
 - proactive nudge: POST /me/sendMail
+- calendar event:  POST /me/events (needs the Calendars.ReadWrite delegated scope)
 """
 from __future__ import annotations
 
@@ -117,6 +118,45 @@ async def send_reply(token: str, message_id: str, comment: str) -> None:
     async with httpx.AsyncClient(timeout=_TIMEOUT) as client:
         r = await client.post(url, headers=_headers(token), json={"comment": comment})
         r.raise_for_status()
+
+
+async def create_event(
+    token: str,
+    *,
+    subject: str,
+    body: str,
+    start_dt: datetime,
+    end_dt: datetime,
+    timezone: str = "UTC",
+    reminder_minutes: int = 30,
+) -> dict[str, Any]:
+    """Create a calendar event on the user's default calendar. Returns the event JSON (incl. webLink).
+
+    Grounded in Microsoft Learn (Create event):
+    https://learn.microsoft.com/graph/api/user-post-events?view=graph-rest-1.0
+    POST /me/events with start/end as dateTimeTimeZone objects ({dateTime, timeZone}); the
+    dateTime is a local (offset-less) ISO string and timeZone is a named zone (e.g. "UTC").
+    Requires the delegated Calendars.ReadWrite scope — Graph returns 403 if it is missing.
+    """
+    url = f"{config.GRAPH_BASE_URL}/me/events"
+    payload = {
+        "subject": subject,
+        "body": {"contentType": "HTML", "content": body},
+        "start": {"dateTime": start_dt.strftime("%Y-%m-%dT%H:%M:%S"), "timeZone": timezone},
+        "end": {"dateTime": end_dt.strftime("%Y-%m-%dT%H:%M:%S"), "timeZone": timezone},
+        "isReminderOn": True,
+        "reminderMinutesBeforeStart": reminder_minutes,
+    }
+    async with httpx.AsyncClient(timeout=_TIMEOUT) as client:
+        r = await client.post(url, headers=_headers(token), json=payload)
+    if r.status_code == 403:
+        raise PermissionError(
+            "Graph rejected event creation (403). The token is missing the "
+            "Calendars.ReadWrite delegated scope; re-consent with that scope."
+        )
+    if r.status_code >= 400:
+        raise RuntimeError(f"Graph create_event failed ({r.status_code}): {r.text}")
+    return r.json()
 
 
 async def send_nudge(token: str, to_address: str, subject: str, body_html: str) -> None:

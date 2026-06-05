@@ -28,7 +28,7 @@ const RESERVED_SCOPES = new Set(["openid", "profile", "offline_access"]);
 
 const rawScopes: string =
   (import.meta.env.VITE_GRAPH_SCOPES as string) ||
-  "Mail.Read Mail.Send User.Read offline_access";
+  "Mail.Read Mail.Send Calendars.ReadWrite User.Read offline_access";
 
 export const graphScopes: string[] = rawScopes
   .split(" ")
