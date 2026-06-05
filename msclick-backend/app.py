@@ -71,6 +71,7 @@ async def set_tier(
     if new_tier not in VALID_TIERS:
         raise HTTPException(status_code=400, detail=f"tier must be one of {VALID_TIERS}")
     commitment.tier = new_tier
+    commitment.tier_overridden = True  # engine stops re-tiering once the user drags
     return commitment.to_dict()
 
 

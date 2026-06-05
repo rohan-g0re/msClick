@@ -8,6 +8,7 @@ import {
 } from "@fluentui/react-components";
 import { useState } from "react";
 import { type Commitment } from "../api/client";
+import { dueState, formatDueDate } from "../utils/date";
 import { CardDetail } from "./CardDetail";
 
 interface CommitmentCardProps {
@@ -58,11 +59,11 @@ export function CommitmentCard({
   const [detailOpen, setDetailOpen] = useState(false);
 
   const formattedDate = commitment.due_date
-    ? new Date(commitment.due_date).toLocaleDateString()
+    ? formatDueDate(commitment.due_date)
     : null;
 
-  const isOverdue =
-    commitment.due_date && new Date(commitment.due_date) < new Date();
+  // Date-only, local: "due today" is NOT overdue.
+  const state = commitment.due_date ? dueState(commitment.due_date) : null;
 
   return (
     <>
@@ -91,11 +92,21 @@ export function CommitmentCard({
               )}
               {formattedDate && (
                 <Badge
-                  color={isOverdue ? "danger" : "subtle"}
+                  color={
+                    state === "overdue"
+                      ? "danger"
+                      : state === "today"
+                      ? "warning"
+                      : "subtle"
+                  }
                   shape="rounded"
                   size="small"
                 >
-                  {isOverdue ? `Overdue · ${formattedDate}` : formattedDate}
+                  {state === "overdue"
+                    ? `Overdue · ${formattedDate}`
+                    : state === "today"
+                    ? `Today · ${formattedDate}`
+                    : formattedDate}
                 </Badge>
               )}
             </div>

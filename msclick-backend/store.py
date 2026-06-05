@@ -16,10 +16,18 @@ _last_refresh: Optional[float] = None
 
 
 def upsert(commitment: Commitment) -> None:
-    """Insert or update, preserving user overrides (tier/status/draft) on re-run."""
+    """Insert or update, preserving user overrides (tier/status/draft) on re-run.
+
+    The freshly-built `commitment` already carries the engine's current tier, so
+    we only keep the existing tier when the user explicitly dragged it
+    (`tier_overridden`). Otherwise the engine is free to re-tier as deadlines
+    move — fixing the bug where a stale tier (e.g. P1) stuck forever.
+    """
     existing = _commitments.get(commitment.id)
     if existing is not None:
-        commitment.tier = existing.tier
+        if existing.tier_overridden:
+            commitment.tier = existing.tier
+            commitment.tier_overridden = True
         commitment.status = existing.status
         commitment.draft = commitment.draft or existing.draft
     _commitments[commitment.id] = commitment

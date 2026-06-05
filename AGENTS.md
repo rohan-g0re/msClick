@@ -6,11 +6,29 @@
 
 ---
 
+## ADMIN LAWS 
+
+### 1. Subagent Spawning Law
+
+Important note: Based on the size and the complexity of the task in hand, you are supposed to spawn sub-agents. You can recursively spawn sub-agents, and while spawning, you need to know two main things:
+
+1. The task handoff should be done very clearly.
+2. The model for the sub-agent should be chosen with respect to the task complexity. For high reasoning tasks, you choose Claude Opus models, whereas you choose Claude Sonnet for easier tasks.
+
+### 2. Github Laws
+
+1. Do not add Claude as a co-author/collaborator to any commit.
+2. before committing always conduct a review by spawning review agents for code quality, leaks and credentials being pushed.
+3. Dont push anything just make commits.
+
+---
+
 ## What we're building
 
 **msClick** is a standalone web app that mines your **sent** mail for promises you made ("I'll send the deck Friday"), tiers them by urgency (P0–P3), and one-click drafts + sends the follow-up. It inverts the stale "summarize my inbox" demo: it reads *outgoing* mail and *acts* (drafts/sends with approval) rather than summarizing.
 
 One surface, one backend:
+
 - **Dashboard** (`msclick-tab/`) — a React + Fluent UI Kanban board (P0–P3 columns) opened in a normal browser. This is where the user manages commitments.
 - **Proactive nudge** — an **email** the backend sends to the user's own inbox ("2 P0 commitments expiring today — open msClick"). No chat platform required.
 
@@ -30,16 +48,16 @@ One surface, one backend:
 
 ## Tech stack
 
-| Layer | Choice | Notes |
-|---|---|---|
-| Backend language | **Python 3.12** | Runs in **WSL (Ubuntu)** — never Windows Python |
-| Web framework | **FastAPI** + `uvicorn[standard]` | Serves the tab REST API |
-| Orchestration | **Plain Python + direct OpenAI calls** | No Semantic Kernel / LangChain for MVP |
-| Reasoning | **OpenAI API** (`openai`), `OPENAI_MODEL` (default `gpt-4o`) | Commitment extraction + draft generation |
-| Graph access | **`msgraph-sdk`** or raw **`httpx`** | Read sent mail, send mail, send nudge email |
-| Auth | **MSAL.js** (`@azure/msal-browser`, PKCE, public client) in the SPA | Signs in with personal or work Microsoft account; issues a delegated Graph token; no client secret; no admin consent |
-| Frontend | **React + Vite + Fluent UI** (`@fluentui/react-components`) + `@azure/msal-browser` | Kanban dashboard; MSAL handles the PKCE dance |
-| Hosting | **Local for the demo** (uvicorn + vite); optionally Azure App Service | "It's just a web app" |
+| Layer            | Choice                                                                                        | Notes                                                                                                                |
+| ---------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Backend language | **Python 3.12**                                                                         | Runs in**WSL (Ubuntu)** — never Windows Python                                                                |
+| Web framework    | **FastAPI** + `uvicorn[standard]`                                                     | Serves the tab REST API                                                                                              |
+| Orchestration    | **Plain Python + direct OpenAI calls**                                                  | No Semantic Kernel / LangChain for MVP                                                                               |
+| Reasoning        | **OpenAI API** (`openai`), `OPENAI_MODEL` (default `gpt-4o`)                      | Commitment extraction + draft generation                                                                             |
+| Graph access     | **`msgraph-sdk`** or raw **`httpx`**                                          | Read sent mail, send mail, send nudge email                                                                          |
+| Auth             | **MSAL.js** (`@azure/msal-browser`, PKCE, public client) in the SPA                   | Signs in with personal or work Microsoft account; issues a delegated Graph token; no client secret; no admin consent |
+| Frontend         | **React + Vite + Fluent UI** (`@fluentui/react-components`) + `@azure/msal-browser` | Kanban dashboard; MSAL handles the PKCE dance                                                                        |
+| Hosting          | **Local for the demo** (uvicorn + vite); optionally Azure App Service                   | "It's just a web app"                                                                                                |
 
 **Component count (MVP sanity check):** 1 backend, 1 React SPA, 2 external services (Graph, OpenAI), 1 identity provider (Entra).
 
@@ -82,7 +100,7 @@ Each step is a pure function. Verify the engine in the console **before** touchi
    - **P1** — due within 7 days, no follow-up
    - **P2** — due later / open-ended but high-stakes recipient
    - **P3** — no deadline, normal stakes
-   Tiers are engine defaults; the user overrides by dragging (UI patches `tier`).
+     Tiers are engine defaults; the user overrides by dragging (UI patches `tier`).
 4. **Draft on demand** (`engine/draft.py`) — when a card opens, one OpenAI call generates an editable follow-up in the user's voice. Never auto-send.
 5. **Send** (`graph_client.send_reply`) — on approval, POST `/me/sendMail` (reply on the original `conversationId`). Move record to `done`.
 6. **Nudge** (`graph_client.send_nudge`) — count P0/P1 commitments and `sendMail` a summary email to the user themselves.
@@ -144,6 +162,7 @@ Backend uses the token directly for Graph calls (no token exchange) + calls Open
 ## Environment variables
 
 **Backend** `msclick-backend/.env` — never commit. The backend holds **no Entra secret**.
+
 ```bash
 OPENAI_API_KEY=
 OPENAI_MODEL=gpt-4o
@@ -152,6 +171,7 @@ SENT_MAIL_MAX_MESSAGES=50
 ```
 
 **Frontend** `msclick-tab/.env.local` — never commit. Vite exposes only `VITE_*` to the browser; no secrets here.
+
 ```bash
 VITE_AAD_CLIENT_ID=            # Application (client) ID from Entra registration
 VITE_AAD_AUTHORITY=https://login.microsoftonline.com/common
@@ -164,12 +184,14 @@ VITE_API_BASE_URL=http://localhost:8000
 ## Run / build commands
 
 **Backend (WSL — Python must run in WSL Ubuntu, never Windows PowerShell):**
+
 ```powershell
 # From PowerShell, drive WSL:
 wsl -d Ubuntu --cd /mnt/d/STUFF/Projects/msClick/msclick-backend -e bash -lic 'source .venv/bin/activate && uvicorn app:app --reload --port 8000'
 ```
 
 **Frontend (Windows, Node/npm stay on Windows):**
+
 ```powershell
 cd D:\STUFF\Projects\msClick\msclick-tab
 npm run dev      # starts Vite dev server at http://localhost:5173
@@ -177,52 +199,13 @@ npm run build    # production build
 ```
 
 **Install (first time):**
+
 ```powershell
 # Backend — in WSL:
 wsl -d Ubuntu --cd /mnt/d/STUFF/Projects/msClick/msclick-backend -e bash -lic 'uv venv && uv pip install -r requirements.txt'
 # Frontend — on Windows:
 cd D:\STUFF\Projects\msClick\msclick-tab && npm install
 ```
-
----
-
-## Build sequence & verification gates
-
-Build in this order. Prove each gate before advancing.
-
-- **Phase 0 — Foundations:** `@outlook.com` mailbox seeded with ~5 commitment emails; Entra SPA app registered (client ID in hand); minimal MSAL.js page signs in and prints a Graph token — auth de-risked.
-- **Phase 1 — Spine, no UI:** `list_sent` returns real mail → `extract.py` produces commitment JSON → `tier.py` assigns P0–P3, printed to console. **Verify the brain before any UI.**
-- **Phase 2 — Dashboard:** React + Fluent UI; MSAL sign-in end-to-end → Graph token → backend; `GET /api/commitments` renders Kanban; drag-to-tier + filtering; card detail → draft → send. *(Five demo beats now possible.)*
-- **Phase 3 — Proactive + polish:** `POST /api/run-nudge` sends the P0/P1 email; caching; empty/loading/error states.
-- **Phase 4 — Demo hardening:** rehearse the five beats; pre-seed P0 cards; record a fallback. (Optional: deploy to Azure App Service.)
-
-**Cut-line:** if Phase 3 is at risk, ship Phases 0–2. A working Kanban that mines real sent mail and sends a real follow-up nails 4 of 5 demo beats.
-
----
-
-## MVP scope discipline
-
-**In scope:** sign in with Microsoft (MSAL PKCE); read sent mail (last ~7 days, capped); one OpenAI pass per email for extraction + one per draft; in-memory store; Kanban with P0–P3 + drag + filter; one-click approve-and-send; proactive email nudge for P0/P1.
-
-**Explicitly OUT — do not build:**
-- No chat-platform surface or bot of any kind — the standalone web app is the entire v1 surface, and the proactive nudge is an email. (The original chat-platform design was dropped; see `product_idea.md` §9. Re-wrapping is a post-MVP stretch, §8.)
-- No server-side identity broker or token exchange — the backend uses the delegated Graph token the SPA sends, unchanged.
-- No persistent database — in-memory / JSON is enough to demo.
-- No multi-agent orchestration — one reasoning loop.
-- No calendar / Planner / To Do, and no `Calendars.ReadWrite` — sent mail is the whole story; extra scopes dilute the demo.
-- No fine-tuning / local models — straight OpenAI API calls.
-- No preference learning, analytics dashboard, or settings sprawl.
-
----
-
-## Demo definition of done
-
-Five beats judges watch live:
-1. Open msClick in a browser, sign in with Microsoft. Kanban populates with real commitments mined from actual sent mail, sorted into P0–P3 columns.
-2. Drag a card P2→P0 — board reorders instantly.
-3. Click a P0 card — shows original promise, deadline, and AI-drafted follow-up.
-4. Hit **Send** — card moves to Done, mail goes out via Graph from the presenter's mailbox.
-5. Cut to the presenter's **inbox**: msClick had already emailed *"2 P0 commitments expiring today."*
 
 ---
 

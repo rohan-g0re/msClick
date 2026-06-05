@@ -1,3 +1,7 @@
+.playwright-mcp/
+.playwright-profile/
+smoke-test.png
+
 # Secrets — NEVER commit
 .env
 .env.*
@@ -43,6 +47,11 @@ appPackage/build/
 # OS
 .DS_Store
 Thumbs.db
+
+# Playwright MCP — persistent browser profile (holds auth cookies) + run artifacts
+.playwright-profile/
+.playwright-mcp/
+smoke-test.png
 
 # Logs / temp
 *.log

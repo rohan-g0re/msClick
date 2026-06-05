@@ -28,6 +28,7 @@ class Commitment:
     due_date: Optional[date] = None
     stakes: str = "normal"           # "high" | "normal"
     tier: str = "P3"                 # "P0".."P3" (engine default, user-overridable)
+    tier_overridden: bool = False    # True once the user drags — engine stops re-tiering it
     status: str = "open"             # "open" | "done"
     draft: Optional[str] = None      # generated on demand
 

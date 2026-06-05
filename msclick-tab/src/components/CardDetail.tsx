@@ -16,6 +16,7 @@ import {
 } from "@fluentui/react-components";
 import { useCallback, useEffect, useState } from "react";
 import { type Commitment, getDraft, sendCommitment } from "../api/client";
+import { formatDueDate } from "../utils/date";
 
 interface CardDetailProps {
   commitment: Commitment;
@@ -118,7 +119,7 @@ export function CardDetail({
   };
 
   const formattedDate = commitment.due_date
-    ? new Date(commitment.due_date).toLocaleDateString()
+    ? formatDueDate(commitment.due_date)
     : "No deadline";
 
   return (
