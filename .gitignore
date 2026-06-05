@@ -1,6 +1,11 @@
+.agents/
+.claude/
+CLAUDE.md
+AGENTS.md
 .playwright-mcp/
 .playwright-profile/
 smoke-test.png
+.vscode/
 
 # Secrets — NEVER commit
 .env
