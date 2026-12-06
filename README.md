@@ -1,12 +1,13 @@
-<div align="center">
-
 # msClick
+
+<p align="center">
+  <img src="docs/img/cover.jpg" alt="msClick cover" width="560">
+</p>
 
 **Keep every promise you made.**
 
 msClick tracks your Outlook emails for the professional commitments you made - tiers them by urgency, Organizes them in Kanban Board, and can set reminder in MS Calendar and send one-click drafts through Outlook.
 
-</div>
 
 ## Demo Video
 
